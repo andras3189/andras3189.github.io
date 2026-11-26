@@ -89,7 +89,7 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#subscriptions-commands">Subscriptions (Commands)</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#1-stop-playback">1. Stop Playback</a>
+    <li class="toctree-l4"><a class="reference internal" href="#1-playback-control-stop-pause-resume">1. Playback Control (Stop / Pause / Resume)</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#2-play-local-file">2. Play Local File</a>
     </li>
@@ -163,11 +163,15 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="audio-module">Audio Module<a class="headerlink" href="#audio-module" title="Permanent link">&para;</a></h1>
-<p>The <strong>Audio</strong> module provides playback capabilities for WAV audio streams and files on the device (via I2S DAC / amplifier).</p>
+<p>The <strong>Audio</strong> module provides playback capabilities for WAV and MP3 audio files and streams on the device (via I2S DAC / amplifier).</p>
 <hr />
 <h2 id="key-features">Key Features<a class="headerlink" href="#key-features" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Supported Audio Format:</strong> Currently, only <strong>WAV</strong> format is supported, with standard <strong>44-byte PCM headers</strong>.</li>
+<li><strong>Supported Audio Formats:</strong><ul>
+<li><strong>WAV (<code>.wav</code>):</strong> 8-bit, 16-bit, 24-bit, and 32-bit integer PCM, as well as 32-bit IEEE float WAV files (mono or stereo), supporting standard and extended headers with arbitrary RIFF metadata chunks.</li>
+<li><strong>MP3 (<code>.mp3</code>):</strong> Mono and stereo MP3 files.</li>
+</ul>
+</li>
 <li><strong>10 Independent Audio Sinks (0–9):</strong><ul>
 <li>Each sink has an independently configurable volume (<code>0</code>–<code>100</code>).</li>
 <li><strong>Priority Interruption:</strong> Playback on a lower-indexed sink interrupts any active playback on higher-indexed sinks (e.g., sink 0 preempts sinks 1–9).</li>
@@ -175,12 +179,13 @@
 </li>
 <li><strong>Playback Sources:</strong><ul>
 <li><strong>Flash Storage:</strong> Playback from internal flash storage (typical capacity is 8MB; requires the <a href="../file-storage/">File storage module</a>).</li>
-<li><strong>Network URL (HTTP Stream):</strong> Direct streaming and playback from a local or remote HTTP URL.</li>
+<li><strong>Network URL (HTTP/HTTPS Stream):</strong> Direct downloading and playback from a local or remote HTTP/HTTPS URL.</li>
 </ul>
 </li>
+<li><strong>Pause &amp; Resume:</strong> Active playback can be paused and resumed without losing buffered data (for HTTP streams, downloading resumes from the last byte offset using HTTP <code>Range</code> requests).</li>
 <li><strong>Buffering &amp; Prebuffer:</strong><ul>
 <li>Playback utilizes dedicated memory buffering (typically 4MB PSRAM).</li>
-<li>Audio output only begins once the buffer fills to a pre-configured threshold (prebuffer size). This threshold can be configured separately in settings for network streams and local files.</li>
+<li>Audio output only begins once the buffer fills to a pre-configured threshold duration (prebuffer time in milliseconds). This threshold can be configured separately in settings for network streams and local files.</li>
 </ul>
 </li>
 <li><strong>Scheduled Playback:</strong> Playback can be scheduled to begin at a specific future timestamp using the <code>startAt</code> parameter. This must fall between current device time and <code>now + 15 seconds</code> (in epoch milliseconds).</li>
@@ -196,17 +201,22 @@
 <p class="admonition-title">Unique and Common Topic Support</p>
 <p>All command topics listed below subscribe to both the device-specific base topic (<code>&lt;topic&gt;/command/...</code>) and the configurable shared common topic (<code>&lt;common_topic&gt;/command/...</code>). This allows simultaneous playback, group stopping, or mass volume changes across multiple audio player nodes at once.</p>
 </div>
-<h4 id="1-stop-playback">1. Stop Playback<a class="headerlink" href="#1-stop-playback" title="Permanent link">&para;</a></h4>
+<h4 id="1-playback-control-stop-pause-resume">1. Playback Control (Stop / Pause / Resume)<a class="headerlink" href="#1-playback-control-stop-pause-resume" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio</code></li>
-<li><strong>Payload:</strong> raw string: <code>stop</code></li>
+<li><strong>Payload:</strong> raw string:<ul>
+<li><code>stop</code>: Stops playback and clears the pause state.</li>
+<li><code>pause</code>: Pauses active (<code>RUNNING</code>) playback while keeping buffered audio data.</li>
+<li><code>resume</code>: Resumes previously paused playback.</li>
+</ul>
+</li>
 </ul>
 <hr />
 <h4 id="2-play-local-file">2. Play Local File<a class="headerlink" href="#2-play-local-file" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/playFile</code></li>
+<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio/playFile</code></li>
 <li><strong>JSON Fields:</strong><ul>
-<li><code>path</code> (string, required): File path in flash storage (e.g. <code>"/doorbell.wav"</code>).</li>
+<li><code>path</code> (string, required): File path in flash storage (e.g. <code>"/doorbell.wav"</code> or <code>"/alarm.mp3"</code>).</li>
 <li><code>sink</code> (number, required): Target sink index (<code>0</code>–<code>9</code>).</li>
 <li><code>startAt</code> (number, optional): Playback start timestamp in epoch millis (<code>now</code> to <code>now + 15s</code>).</li>
 </ul>
@@ -221,24 +231,24 @@
 <hr />
 <h4 id="3-play-remote-url-stream">3. Play Remote URL Stream<a class="headerlink" href="#3-play-remote-url-stream" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/playHost</code></li>
+<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio/playHost</code></li>
 <li><strong>JSON Fields:</strong><ul>
-<li><code>url</code> (string, required): HTTP URL of the audio stream/file on LAN or internet.</li>
+<li><code>url</code> (string, required): HTTP/HTTPS URL of the audio file (<code>.wav</code> or <code>.mp3</code>) on LAN or internet.</li>
 <li><code>sink</code> (number, required): Target sink index (<code>0</code>–<code>9</code>).</li>
 <li><code>startAt</code> (number, optional): Playback start timestamp in epoch millis (<code>now</code> to <code>now + 15s</code>).</li>
 </ul>
 </li>
 </ul>
 <p><strong>Example immediate stream:</strong></p>
-<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.wav&quot;, &quot;sink&quot;: 0}
+<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.mp3&quot;, &quot;sink&quot;: 0}
 </code></pre>
 <p><strong>Example scheduled stream:</strong></p>
-<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.wav&quot;, &quot;sink&quot;: 0, &quot;startAt&quot;: 1791922925635}
+<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.mp3&quot;, &quot;sink&quot;: 0, &quot;startAt&quot;: 1791922925635}
 </code></pre>
 <hr />
 <h4 id="4-set-volume">4. Set Volume<a class="headerlink" href="#4-set-volume" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/volume/&lt;sink&gt;</code><ul>
+<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio/volume/&lt;sink&gt;</code><ul>
 <li><code>sink</code>: Target sink index (<code>0</code>–<code>9</code>)</li>
 </ul>
 </li>
@@ -276,6 +286,7 @@
 </ul>
 </li>
 <li><code>audio.bufferUsed</code>: Current buffer memory utilization in bytes (<code>0</code> to <code>4MB</code>, depends on hardware).</li>
+<li><code>audio.paused</code>: Boolean flag indicating whether playback is currently paused (<code>true</code> or <code>false</code>).</li>
 </ul>
 <p><strong>Example Payload:</strong></p>
 <pre><code class="language-json">{
@@ -283,7 +294,8 @@
     &quot;volume&quot;: [5, 5, 18, 5, 5, 3, 5, 5, 5, 1],
     &quot;playState&quot;: &quot;RUNNING&quot;,
     &quot;downloadState&quot;: &quot;STOPPED&quot;,
-    &quot;bufferUsed&quot;: 2715820
+    &quot;bufferUsed&quot;: 2715820,
+    &quot;paused&quot;: false
   }
 }
 </code></pre>
@@ -293,23 +305,25 @@
 <li><strong>Topic:</strong> <code>&lt;topic&gt;/telemetry</code></li>
 </ul>
 <ul>
-<li><code>audio_buf_errors</code>: Number of critical buffer read/underrun errors that caused playback to abort.</li>
+<li><code>audio_in_errors</code>: Number of download errors (stream could not be opened, no data received for 10 seconds, missing path).</li>
+<li><code>audio_out_errors</code>: Number of critical playback errors (decoding error, stuck buffer, buffer underrun) that caused playback to abort.</li>
 </ul>
 <p><strong>Example Payload:</strong></p>
 <pre><code class="language-json">{
-  &quot;audio_buf_errors&quot;: 0
+  &quot;audio_in_errors&quot;: 0,
+  &quot;audio_out_errors&quot;: 0
 }
 </code></pre>
 <hr />
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
 <p>Configurable buffering parameters in the web portal:</p>
 <ul>
-<li><strong>File start buffer (bytes):</strong> Playback begins after reading and filling the buffer with this amount of data when playing local WAV files from flash storage.<ul>
-<li><em>Recommended value:</em> <strong>16 kB</strong> (16384 bytes).</li>
+<li><strong>File prebuffer (ms):</strong> Playback begins after buffering this duration of audio when playing local files from flash storage (converted to bytes internally based on the format's estimated byte rate).<ul>
+<li><em>Default value:</em> <strong>500 ms</strong> (with PSRAM) / <strong>250 ms</strong> (without PSRAM).</li>
 </ul>
 </li>
-<li><strong>Network start buffer (bytes):</strong> Playback begins after downloading and filling the buffer with this amount of data when streaming from a remote HTTP URL.<ul>
-<li><em>Recommended value:</em> <strong>16–256 kB</strong> (depending on Wi-Fi channel noise and latency). Increase this value if audio playback starts with stuttering or initial pops.</li>
+<li><strong>URL stream prebuffer (ms):</strong> Playback begins after downloading and buffering this duration of audio when streaming from a remote HTTP/HTTPS URL.<ul>
+<li><em>Default value:</em> <strong>2000 ms</strong> (with PSRAM) / <strong>500 ms</strong> (without PSRAM). Increase this value if network playback starts with stuttering or dropouts.</li>
 </ul>
 </li>
 </ul>

@@ -89,7 +89,7 @@
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#feliratkozasok-parancsok">Feliratkozások (Parancsok)</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#1-lejatszas-leallitasa">1. Lejátszás leállítása</a>
+    <li class="toctree-l4"><a class="reference internal" href="#1-lejatszas-vezerlese-stop-pause-resume">1. Lejátszás vezérlése (Stop / Pause / Resume)</a>
     </li>
     <li class="toctree-l4"><a class="reference internal" href="#2-flash-fajl-lejatszasa">2. Flash fájl lejátszása</a>
     </li>
@@ -163,11 +163,15 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="audio-modul">Audio Modul<a class="headerlink" href="#audio-modul" title="Permanent link">&para;</a></h1>
-<p>Az <strong>Audio</strong> modul lehetővé teszi hangfájlok és hangfolyamok lejátszását az eszközön (pl. I2S DAC-on vagy erősítőn keresztül).</p>
+<p>Az <strong>Audio</strong> modul lehetővé teszi WAV és MP3 hangfájlok és hangfolyamok lejátszását az eszközön (pl. I2S DAC-on vagy erősítőn keresztül).</p>
 <hr />
 <h2 id="fobb-jellemzok">Főbb Jellemzők<a class="headerlink" href="#fobb-jellemzok" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Támogatott formátum:</strong> Jelenleg kizárólag <strong>WAV</strong> formátum támogatott, szabványos <strong>44 bájtos WAV fejléccel</strong> (standard PCM).</li>
+<li><strong>Támogatott formátumok:</strong><ul>
+<li><strong>WAV (<code>.wav</code>):</strong> 8-bit, 16-bit, 24-bit és 32-bit egész (PCM), valamint 32-bit IEEE lebegőpontos (float) WAV fájlok (mono vagy sztereó), szabványos és kiterjesztett fejlécekkel, tetszőleges RIFF metaadat chunkokkal.</li>
+<li><strong>MP3 (<code>.mp3</code>):</strong> Mono és sztereó MP3 fájlok.</li>
+</ul>
+</li>
 <li><strong>10 független lejátszási csatorna (Sink 0–9):</strong><ul>
 <li>Minden sinkhez egyedi hangerő állítható be (0–100 közötti érték).</li>
 <li><strong>Prioritásos megszakítás:</strong> Egy alacsonyabb sorszámú sinken indított lejátszás megszakítja a magasabb sorszámú sinken futó lejátszást (pl. a 0-s sink leállítja az 1-9-es sinkeket).</li>
@@ -175,12 +179,13 @@
 </li>
 <li><strong>Lejátszási források:</strong><ul>
 <li><strong>Flash tároló:</strong> Belső flash memóriából történő lejátszás (a flash mérete korlátozott, tipikusan 8MB; használatához a <a href="../file-storage/">File storage modul</a> szükséges).</li>
-<li><strong>Hálózati URL (HTTP stream):</strong> Lokális vagy távoli HTTP szerverről történő közvetlen letöltés és lejátszás.</li>
+<li><strong>Hálózati URL (HTTP/HTTPS stream):</strong> Lokális vagy távoli HTTP/HTTPS szerverről történő közvetlen letöltés és lejátszás.</li>
 </ul>
 </li>
+<li><strong>Szüneteltetés és folytatás (Pause / Resume):</strong> Az aktív lejátszás szüneteltethető és folytatható a pufferelt adatok elvesztése nélkül (HTTP letöltésnél a modul <code>Range</code> kéréssel onnan folytatja a letöltést, ahol a szüneteltetéskor abbamaradt).</li>
 <li><strong>Pufferelés és előpuffer (Prebuffer):</strong><ul>
 <li>A lejátszás dedikált puffert használ (általában 4MB PSRAM).</li>
-<li>A lejátszás csak akkor indul el, ha a puffer elér egy előre meghatározott feltöltöttséget (prebuffer size). Ez URL és belső fájl esetén külön konfigurálható a beállításokban.</li>
+<li>A lejátszás csak akkor indul el, ha a puffer elér egy előre meghatározott időtartamnak megfelelő töltöttséget (prebuffer idő ezredmásodpercben). Ez URL és belső fájl esetén külön konfigurálható a beállításokban.</li>
 </ul>
 </li>
 <li><strong>Időzített indítás:</strong> Lehetőség van a lejátszást egy adott jövőbeli időpontban kezdeni (<code>startAt</code> mező). Ez a pillanatnyi idő és legfeljebb <code>now + 15 másodperc</code> közé eshet (epoch millis formátumban).</li>
@@ -196,17 +201,22 @@
 <p class="admonition-title">Egyedi és Közös (Common) Topic Támogatás</p>
 <p>Az alábbi parancstopicok mind az eszköz egyedi alap topicjára (<code>&lt;topic&gt;/command/...</code>), mind a webes beállításokban megadható közös topicra (<code>&lt;common_topic&gt;/command/...</code>) feliratkoznak. Ez lehetővé teszi több audio lejátszó egyszerre történő csoportos leállítását, megszólaltatását vagy hangerejének vezérlését.</p>
 </div>
-<h4 id="1-lejatszas-leallitasa">1. Lejátszás leállítása<a class="headerlink" href="#1-lejatszas-leallitasa" title="Permanent link">&para;</a></h4>
+<h4 id="1-lejatszas-vezerlese-stop-pause-resume">1. Lejátszás vezérlése (Stop / Pause / Resume)<a class="headerlink" href="#1-lejatszas-vezerlese-stop-pause-resume" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio</code></li>
-<li><strong>Üzenet formátum:</strong> egyszerű string: <code>stop</code></li>
+<li><strong>Üzenet formátum:</strong> egyszerű string:<ul>
+<li><code>stop</code>: Leállítja a lejátszást és törli a szüneteltetett állapotot.</li>
+<li><code>pause</code>: Szünetelteti az aktív (<code>RUNNING</code>) lejátszást a pufferben lévő adatok megtartásával.</li>
+<li><code>resume</code>: Folytatja a korábban szüneteltetett lejátszást.</li>
+</ul>
+</li>
 </ul>
 <hr />
 <h4 id="2-flash-fajl-lejatszasa">2. Flash fájl lejátszása<a class="headerlink" href="#2-flash-fajl-lejatszasa" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/playFile</code></li>
+<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio/playFile</code></li>
 <li><strong>JSON Mezők:</strong><ul>
-<li><code>path</code> (string, kötelező): A fájl elérési útvonala a flash tárolón (pl. <code>"/doorbell.wav"</code>).</li>
+<li><code>path</code> (string, kötelező): A fájl elérési útvonala a flash tárolón (pl. <code>"/doorbell.wav"</code> vagy <code>"/alarm.mp3"</code>).</li>
 <li><code>sink</code> (szám, kötelező): Célsink indexe (<code>0</code>–<code>9</code>).</li>
 <li><code>startAt</code> (szám, opcionális): Lejátszás kívánt kezdő időpontja epoch millis formátumban (<code>now</code> és <code>now + 15s</code> között).</li>
 </ul>
@@ -221,24 +231,24 @@
 <hr />
 <h4 id="3-url-stream-lejatszasa">3. URL stream lejátszása<a class="headerlink" href="#3-url-stream-lejatszasa" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/playHost</code></li>
+<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio/playHost</code></li>
 <li><strong>JSON Mezők:</strong><ul>
-<li><code>url</code> (string, kötelező): A lejátszandó WAV fájl HTTP elérési útvonala a helyi hálózaton vagy interneten.</li>
+<li><code>url</code> (string, kötelező): A lejátszandó hangfájl (<code>.wav</code> vagy <code>.mp3</code>) HTTP/HTTPS elérési útvonala a helyi hálózaton vagy interneten.</li>
 <li><code>sink</code> (szám, kötelező): Célsink indexe (<code>0</code>–<code>9</code>).</li>
 <li><code>startAt</code> (szám, opcionális): Lejátszás indításának időpontja epoch millis formátumban (<code>now</code> és <code>now + 15s</code> között).</li>
 </ul>
 </li>
 </ul>
 <p><strong>Példa azonnali lejátszásra:</strong></p>
-<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.wav&quot;, &quot;sink&quot;: 0}
+<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.mp3&quot;, &quot;sink&quot;: 0}
 </code></pre>
 <p><strong>Példa időzített lejátszásra:</strong></p>
-<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.wav&quot;, &quot;sink&quot;: 0, &quot;startAt&quot;: 1791922925635}
+<pre><code class="language-json">{&quot;url&quot;: &quot;http://192.168.1.100/doorbell.mp3&quot;, &quot;sink&quot;: 0, &quot;startAt&quot;: 1791922925635}
 </code></pre>
 <hr />
 <h4 id="4-hangero-beallitasa">4. Hangerő beállítása<a class="headerlink" href="#4-hangero-beallitasa" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/volume/&lt;sink&gt;</code><ul>
+<li><strong>Topic:</strong> <code>&lt;topic&gt;/command/audio/volume/&lt;sink&gt;</code><ul>
 <li><code>sink</code>: Célsink indexe (<code>0</code>–<code>9</code>)</li>
 </ul>
 </li>
@@ -276,6 +286,7 @@
 </ul>
 </li>
 <li><code>audio.bufferUsed</code>: A puffer aktuális foglaltsága bájtban kifejezve (<code>0</code> – <code>4MB</code>, eszköztől függően változhat).</li>
+<li><code>audio.paused</code>: Logikai érték (<code>true</code> vagy <code>false</code>), amely jelzi, hogy a lejátszás jelenleg szüneteltetve van-e.</li>
 </ul>
 <p><strong>Példa üzenet:</strong></p>
 <pre><code class="language-json">{
@@ -283,7 +294,8 @@
     &quot;volume&quot;: [5, 5, 18, 5, 5, 3, 5, 5, 5, 1],
     &quot;playState&quot;: &quot;RUNNING&quot;,
     &quot;downloadState&quot;: &quot;STOPPED&quot;,
-    &quot;bufferUsed&quot;: 2715820
+    &quot;bufferUsed&quot;: 2715820,
+    &quot;paused&quot;: false
   }
 }
 </code></pre>
@@ -293,23 +305,25 @@
 <li><strong>Topic:</strong> <code>&lt;topic&gt;/telemetry</code></li>
 </ul>
 <ul>
-<li><code>audio_buf_errors</code>: Azon kritikus puffer-olvasási hibák száma, amelyek a lejátszás megszakadásához/leállásához vezettek.</li>
+<li><code>audio_in_errors</code>: A letöltési hibák száma (a stream nem nyitható meg, 10 másodpercig nem érkezett adat, hiányzó elérési út).</li>
+<li><code>audio_out_errors</code>: Azon kritikus lejátszási hibák száma (dekódolási hiba, beragadt puffer, puffer kiürülés), amelyek a lejátszás megszakadásához vezettek.</li>
 </ul>
 <p><strong>Példa üzenet:</strong></p>
 <pre><code class="language-json">{
-  &quot;audio_buf_errors&quot;: 0
+  &quot;audio_in_errors&quot;: 0,
+  &quot;audio_out_errors&quot;: 0
 }
 </code></pre>
 <hr />
 <h2 id="beallitasok">Beállítások<a class="headerlink" href="#beallitasok" title="Permanent link">&para;</a></h2>
-<p>Az Audio modul webes felületén konfigurálható indítási pufferméretek:</p>
+<p>Az Audio modul webes felületén konfigurálható indítási előpuffer (prebuffer) idők:</p>
 <ul>
-<li><strong>Fájl indító puffer (bájt):</strong> A lejátszás ennyi adat beolvasása és pufferelése után indulhat el, ha a belső flash memóriából történik a WAV fájl lejátszása.<ul>
-<li><em>Javasolt érték:</em> <strong>16 kB</strong> (16384 bájt).</li>
+<li><strong>Fájl indító puffer (ms):</strong> A lejátszás ennyi ezredmásodpercnyi hanganyag beolvasása és pufferelése után indul el, ha a belső flash memóriából történik a lejátszás (a modul a formátum becsült bájtrátája alapján számolja át bájtokra).<ul>
+<li><em>Alapértelmezett érték:</em> <strong>500 ms</strong> (PSRAM-mal) / <strong>250 ms</strong> (PSRAM nélkül).</li>
 </ul>
 </li>
-<li><strong>Hálózati indító puffer (bájt):</strong> A lejátszás ennyi adat letöltése és pufferelése után indulhat el, ha HTTP URL-ről történik a lejátszás.<ul>
-<li><em>Javasolt érték:</em> A helyi Wi-Fi hálózat minőségétől és zajától függően <strong>16–256 kB</strong>. Akadozva, recsegve induló hálózati lejátszás esetén érdemes megemelni ezt az értéket.</li>
+<li><strong>Hálózati indító puffer (ms):</strong> A lejátszás ennyi ezredmásodpercnyi hanganyag letöltése és pufferelése után indul el, ha HTTP/HTTPS URL-ről történik a lejátszás.<ul>
+<li><em>Alapértelmezett érték:</em> <strong>2000 ms</strong> (PSRAM-mal) / <strong>500 ms</strong> (PSRAM nélkül). Akadozva induló hálózati lejátszás esetén érdemes megemelni ezt az értéket.</li>
 </ul>
 </li>
 </ul>

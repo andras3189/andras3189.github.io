@@ -138,13 +138,15 @@
               
                 <h1 id="firmware-update">Firmware Update<a class="headerlink" href="#firmware-update" title="Permanent link">&para;</a></h1>
 <p>The device firmware can be easily updated over the local network through its built-in web portal by uploading a new binary (<code>.bin</code>) file.</p>
+<p>Official firmware binaries and release notes (changelog) for all hardware variants are available in the <a href="https://github.com/andras3189/firmware-releases"><strong>Firmware Releases GitHub repository</strong></a>.</p>
 <hr />
 <h2 id="update-procedure">Update Procedure<a class="headerlink" href="#update-procedure" title="Permanent link">&para;</a></h2>
 <ol>
+<li>Download the firmware binary (<code>.bin</code>) matching your exact hardware model (you can check your device model on the web portal under <strong>Device Info</strong>) from the <a href="https://github.com/andras3189/firmware-releases">Firmware Releases repository</a>.</li>
 <li>Open the device web portal in your browser:<br />
 <code>http://&lt;DEVICE_IP&gt;</code></li>
 <li>Select the <strong>Firmware update</strong> menu item.</li>
-<li>Select and upload the provided firmware binary (<code>.bin</code> format).</li>
+<li>Select and upload the downloaded firmware binary (<code>.bin</code> format).</li>
 <li>Wait for the upload and flashing process to complete.</li>
 <li>Once flashing completes, the device will automatically reboot running the new firmware.</li>
 </ol>
