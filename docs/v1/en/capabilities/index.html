@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Capabilities & Limits - ESP32 Devices & Modules</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Capabilities \u0026 Limits";
+        var mkdocs_page_input_path = "capabilities.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/cpp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> ESP32 Devices & Modules
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../how-to/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../how-to/quick-start/">Quick start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../how-to/factory-reset/">Factory reset</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../how-to/firmware-update/">Firmware update</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Devices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../devices/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../devices/audio-player-v0/">Audio player v0</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../devices/audio-player-v1/">Audio player v1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../devices/audio-player-v1s/">Audio player v1 S</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../devices/button-box-v1/">Button box v1</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Modules</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/general/">General</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/audio/">Audio</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/file-storage/">File storage</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/mqtt/">MQTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/rgb-led/">RGB LED</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/settings/">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/sht40/">SHT40</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/time/">Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/wifi/">WiFi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/button/">Button</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/button-matrix/">Button matrix</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/rotary-encoder/">Rotary encoder</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/ryg-status-led/">RYG status LED</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/factory-reset/">Factory reset</a>
+                  </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Capabilities & Limits</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-web-ui-settings-limits">1. Web UI Settings Limits</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-mqtt-subscriptions-commands-limits">2. MQTT Subscriptions (Commands) Limits</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-mqtt-publications-status-telemetry-limits">3. MQTT Publications (Status &amp; Telemetry) Limits</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">ESP32 Devices & Modules</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Capabilities & Limits</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="capabilities-limits">Capabilities &amp; Limits<a class="headerlink" href="#capabilities-limits" title="Permanent link">&para;</a></h1>
+<p>This page summarizes the character length limits, allowed value ranges, and default values for all Web UI configuration settings as well as incoming and outgoing MQTT messages across all modules.</p>
+<hr />
+<h2 id="1-web-ui-settings-limits">1. Web UI Settings Limits<a class="headerlink" href="#1-web-ui-settings-limits" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Setting</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Limit / Allowed Values</th>
+<th style="text-align: left;">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>General</strong></td>
+<td style="text-align: left;">Device Name</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Device hostname</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>General</strong></td>
+<td style="text-align: left;">Language</td>
+<td style="text-align: left;">Selection</td>
+<td style="text-align: left;"><code>English</code>, <code>Magyar</code></td>
+<td style="text-align: left;"><code>English</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Web Admin</strong></td>
+<td style="text-align: left;">Authentication Enabled</td>
+<td style="text-align: left;">Checkbox</td>
+<td style="text-align: left;">Enabled / Disabled</td>
+<td style="text-align: left;">Disabled</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Web Admin</strong></td>
+<td style="text-align: left;">Administrator Username</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Web Admin</strong></td>
+<td style="text-align: left;">Administrator Password</td>
+<td style="text-align: left;">Password</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WiFi</strong></td>
+<td style="text-align: left;">WiFi SSID</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">1 – 32 characters (required)</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WiFi</strong></td>
+<td style="text-align: left;">WiFi Password</td>
+<td style="text-align: left;">Password</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Active</td>
+<td style="text-align: left;">Checkbox</td>
+<td style="text-align: left;">Enabled / Disabled</td>
+<td style="text-align: left;">Disabled</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Broker</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Port</td>
+<td style="text-align: left;">Number</td>
+<td style="text-align: left;"><code>1</code> – <code>65535</code></td>
+<td style="text-align: left;"><code>1883</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Enable SSL</td>
+<td style="text-align: left;">Checkbox</td>
+<td style="text-align: left;">Enabled / Disabled</td>
+<td style="text-align: left;">Disabled</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Insecure SSL</td>
+<td style="text-align: left;">Checkbox</td>
+<td style="text-align: left;">Enabled / Disabled</td>
+<td style="text-align: left;">Disabled</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Base Topic</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters (recommended: max 25)</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Common Base Topic</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters (recommended: max 25)</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Client ID</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Username</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Password</td>
+<td style="text-align: left;">Password</td>
+<td style="text-align: left;">Max 64 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Keep Alive (seconds)</td>
+<td style="text-align: left;">Number</td>
+<td style="text-align: left;"><code>1</code> – <code>65535</code></td>
+<td style="text-align: left;"><code>30</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">Buffer Size (bytes)</td>
+<td style="text-align: left;">Number</td>
+<td style="text-align: left;"><code>1</code> – <code>65535</code> (recommended: <code>512</code> – <code>1024</code>)</td>
+<td style="text-align: left;"><code>512</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;">CA Certificate</td>
+<td style="text-align: left;">Text (PEM)</td>
+<td style="text-align: left;">Max 4095 characters</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time (NTP)</strong></td>
+<td style="text-align: left;">NTP Server 1</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">1 – 64 characters (required)</td>
+<td style="text-align: left;"><code>pool.ntp.org</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time (NTP)</strong></td>
+<td style="text-align: left;">NTP Server 2</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">1 – 64 characters (required)</td>
+<td style="text-align: left;"><code>time.nist.gov</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time (NTP)</strong></td>
+<td style="text-align: left;">NTP Server 3</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">1 – 64 characters (required)</td>
+<td style="text-align: left;"><code>time.cloudflare.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time (NTP)</strong></td>
+<td style="text-align: left;">Timezone (POSIX TZ)</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">1 – 64 characters (required)</td>
+<td style="text-align: left;"><code>CET-1CEST,M3.5.0/2,M10.5.0/3</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time (NTP)</strong></td>
+<td style="text-align: left;">Sync Interval (minutes)</td>
+<td style="text-align: left;">Number</td>
+<td style="text-align: left;">Min <code>1</code></td>
+<td style="text-align: left;"><code>15</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Audio</strong></td>
+<td style="text-align: left;">File Prebuffer (ms)</td>
+<td style="text-align: left;">Number</td>
+<td style="text-align: left;">Min <code>0</code></td>
+<td style="text-align: left;"><code>500</code> (PSRAM) / <code>250</code> (no PSRAM)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Audio</strong></td>
+<td style="text-align: left;">Network Prebuffer (ms)</td>
+<td style="text-align: left;">Number</td>
+<td style="text-align: left;">Min <code>0</code></td>
+<td style="text-align: left;"><code>2000</code> (PSRAM) / <code>500</code> (no PSRAM)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-mqtt-subscriptions-commands-limits">2. MQTT Subscriptions (Commands) Limits<a class="headerlink" href="#2-mqtt-subscriptions-commands-limits" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">MQTT Packet Buffer Limit</p>
+<p>Every incoming MQTT message (full topic length + payload length combined) must also fit within the configured <strong>MQTT Buffer Size</strong> (default: <strong>512 bytes</strong>).</p>
+</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Max Topic Length</th>
+<th style="text-align: left;">Max Payload Length</th>
+<th style="text-align: left;">Payload Format &amp; Field Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>General</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 31 chars</td>
+<td style="text-align: left;">Text: <code>status_update</code>, <code>telemetry_update</code>, or <code>restart</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Audio</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command/audio</code><br><code>&lt;common_topic&gt;/command/audio</code></td>
+<td style="text-align: left;">Max 49 chars</td>
+<td style="text-align: left;">Max 31 chars</td>
+<td style="text-align: left;">Text: <code>stop</code>, <code>pause</code>, or <code>resume</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Audio</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command/audio/playFile</code><br><code>&lt;common_topic&gt;/command/audio/playFile</code></td>
+<td style="text-align: left;">Max 49 chars</td>
+<td style="text-align: left;">Max 511 chars</td>
+<td style="text-align: left;">JSON:<br>• <code>path</code>: max 255 chars (<code>.wav</code> or <code>.mp3</code>)<br>• <code>sink</code>: <code>0</code> – <code>9</code><br>• <code>startAt</code> <em>(optional)</em>: epoch ms (<code>now</code> to <code>now + 15000</code> ms)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Audio</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command/audio/playHost</code><br><code>&lt;common_topic&gt;/command/audio/playHost</code></td>
+<td style="text-align: left;">Max 49 chars</td>
+<td style="text-align: left;">Max 511 chars</td>
+<td style="text-align: left;">JSON:<br>• <code>url</code>: max 255 chars (<code>.wav</code> or <code>.mp3</code>)<br>• <code>sink</code>: <code>0</code> – <code>9</code><br>• <code>startAt</code> <em>(optional)</em>: epoch ms (<code>now</code> to <code>now + 15000</code> ms)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Audio</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command/audio/volume/&lt;sink&gt;</code><br><code>&lt;common_topic&gt;/command/audio/volume/&lt;sink&gt;</code></td>
+<td style="text-align: left;">Max 49 chars</td>
+<td style="text-align: left;">Max 4 chars</td>
+<td style="text-align: left;"><code>&lt;sink&gt;</code>: <code>0</code> – <code>9</code><br>Payload: integer <code>0</code> – <code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>File Storage</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command/fs</code><br><code>&lt;common_topic&gt;/command/fs</code></td>
+<td style="text-align: left;">Max 63 chars</td>
+<td style="text-align: left;">Max 511 chars</td>
+<td style="text-align: left;">JSON:<br>• <code>action</code>: <code>upload</code>, <code>delete</code>, or <code>list</code><br>• <code>url</code>: max 255 chars (file size ≤ free flash space)<br>• <code>target</code>: max 62 chars (or 63 with leading <code>/</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RGB LED</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command/rgb/rgbLed/o_br</code></td>
+<td style="text-align: left;">Max 49 chars</td>
+<td style="text-align: left;">Max 7 chars</td>
+<td style="text-align: left;">Integer: <code>0</code> – <code>255</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RGB LED</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/command/rgb/rgbLed/color/&lt;index&gt;</code></td>
+<td style="text-align: left;">Max 49 chars</td>
+<td style="text-align: left;">Max 31 chars</td>
+<td style="text-align: left;"><code>&lt;index&gt;</code>: <code>0</code>+<br>Payload: <code>r,g,b</code> where each value is <code>0</code> – <code>255</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-mqtt-publications-status-telemetry-limits">3. MQTT Publications (Status &amp; Telemetry) Limits<a class="headerlink" href="#3-mqtt-publications-status-telemetry-limits" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">MQTT Packet Buffer Limit</p>
+<p>Every outgoing MQTT message (full topic length + payload length combined) must fit within the configured <strong>MQTT Buffer Size</strong> (default: <strong>512 bytes</strong>). If a message exceeds this size (for example, when listing many files in File Storage), increase the <strong>Buffer Size</strong> in MQTT settings (e.g. to <code>1024</code> bytes).</p>
+</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Max Topic Length</th>
+<th style="text-align: left;">Max Payload Length</th>
+<th style="text-align: left;">Payload Format &amp; Value Ranges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>MQTT</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/online</code></td>
+<td style="text-align: left;">Max 49 chars</td>
+<td style="text-align: left;">Max 5 chars</td>
+<td style="text-align: left;">Text (retained): <code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>General</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 511 chars</td>
+<td style="text-align: left;">Combined status JSON of all active modules (<code>esp.lastResetReason</code>, etc.)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>General / All</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/telemetry</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 511 chars</td>
+<td style="text-align: left;">Combined telemetry JSON (every 120s):<br>• <code>uptime</code> (ms), <code>freeheap_percent</code> (<code>0</code>–<code>100</code>), <code>temp_internal</code> (°C)<br>• <code>name</code> (max 64 chars), <code>mqtt_errors</code> (<code>0</code>+)<br>• <code>wifi_errors</code> (<code>0</code>+), <code>rssi</code> (dBm)<br>• <code>audio_in_errors</code> (<code>0</code>+), <code>audio_out_errors</code> (<code>0</code>+)<br>• <code>sht40_errors</code> (<code>0</code>+)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Audio</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 255 chars (standalone)<br>Max 511 chars (full status)</td>
+<td style="text-align: left;">JSON (<code>audio</code>):<br>• <code>volume</code>: array of 10 integers (<code>0</code> – <code>100</code>)<br>• <code>playState</code>, <code>downloadState</code>: state string<br>• <code>bufferUsed</code>: <code>0</code> – <code>4194304</code> B (PSRAM) / <code>0</code> – <code>16384</code> B (no PSRAM)<br>• <code>paused</code>: <code>true</code> / <code>false</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>File Storage</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/status/fs</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 1023 chars</td>
+<td style="text-align: left;">JSON: <code>state</code> (<code>IDLE</code>/<code>RUNNING</code>), <code>lastAction</code>, <code>lastResult</code> (<code>SUCCESS</code>/<code>ERROR</code>/<code>""</code>), <code>remaining</code> (bytes), <code>files</code> (list of <code>name</code> and <code>size</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RGB LED</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 255 chars (standalone)<br>Max 511 chars (full status)</td>
+<td style="text-align: left;">JSON (<code>rgbLed</code>):<br>• <code>o_br</code>: <code>0</code> – <code>255</code><br>• <code>color</code>: <code>"r,g,b"</code> (<code>0</code> – <code>255</code> each)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SHT40</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 511 chars</td>
+<td style="text-align: left;">JSON (<code>sht40</code>): <code>temperature</code> (°C), <code>humidity</code> (%RH)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Time</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 511 chars</td>
+<td style="text-align: left;">JSON (<code>system</code>): <code>unixTimestamp</code> (epoch sec), <code>timeZoneOffset</code> (<code>3600</code> or <code>7200</code> sec)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Button</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/status/button_&lt;index&gt;</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 14 chars</td>
+<td style="text-align: left;"><code>&lt;index&gt;</code>: <code>0</code> – <code>4</code><br>Text: <code>click</code>, <code>doubleClick</code>, or <code>longPressStart</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Button Matrix</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/button_&lt;row&gt;_&lt;column&gt;</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 2 chars</td>
+<td style="text-align: left;"><code>&lt;row&gt;</code>, <code>&lt;column&gt;</code>: <code>0</code> – <code>3</code> (except <code>3_3</code> which restarts device)<br>Text: <code>ON</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rotary Encoder</strong></td>
+<td style="text-align: left;"><code>&lt;topic&gt;/rotaryencoder_&lt;index&gt;</code></td>
+<td style="text-align: left;">Max 99 chars</td>
+<td style="text-align: left;">Max 9 chars</td>
+<td style="text-align: left;"><code>&lt;index&gt;</code>: <code>0</code> – <code>3</code><br>Text: signed integer step count (e.g. <code>-3</code>, <code>5</code>)</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../modules/factory-reset/" class="btn btn-neutral float-left" title="Factory reset"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../modules/factory-reset/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
