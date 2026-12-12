@@ -105,6 +105,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../time/">Time</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../high-precision-time/">High precision time</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../gomb/">Gomb</a>
@@ -181,7 +183,15 @@
 </ul>
 <ul>
 <li><strong>Port:</strong> Az MQTT broker portja (nem titkosított esetben tipikusan <code>1883</code>, SSL esetén <code>8883</code>).</li>
-<li><strong>SSL engedélyezése (SSL flag):</strong> Titkosított TLS kapcsolat használata.</li>
+<li>
+<p><strong>SSL engedélyezése (SSL flag):</strong> Titkosított TLS kapcsolat használata.</p>
+<div class="admonition note">
+<p class="admonition-title">A TLS memóriaigénye</p>
+<p>Egy TLS kapcsolat nyitva tartása kb. <strong>35 KB belső RAM</strong>-ot foglal, a kapcsolat felépítése (handshake) alatt pedig átmenetileg további kb. <strong>10–15 KB</strong>-ot. Az MQTT kapcsolat folyamatosan nyitva van, így SSL esetén ez a memória végig foglalt. Mindig a belső RAM-ból foglalódik, a PSRAM nem segít. SSL bekapcsolása után érdemes a telemetriában a <code>freeheap_percent</code> értéket ellenőrizni.</p>
+</div>
+</li>
+</ul>
+<ul>
 <li><strong>Insecure SSL flag:</strong> Nem biztonságos SSL mód (a szerver tanúsítványának ellenőrzésének kihagyása).</li>
 <li><strong>Alap topic (Base topic):</strong> Az eszköz egyedi fő MQTT topicja. A modulok ezt használják alapértelmezésben a parancsok fogadására és állapotok küldésére (példa: <code>esp32_01</code>).</li>
 <li><strong>Közös alap topic (Common base topic):</strong> Közös topic előtag csoportos parancsokhoz. Bizonyos modulok (például az Audio és File storage modulok) erre is feliratkoznak a csoportos vezérlés érdekében (példa: <code>esp32</code>).</li>

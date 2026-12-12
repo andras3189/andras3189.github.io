@@ -98,12 +98,20 @@
     <li class="toctree-l2"><a class="reference internal" href="#mqtt-interface">MQTT Interface</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#publications">Publications</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#status-message">Status Message</a>
+    </li>
+        </ul>
     </li>
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#web-ui-info-page">Web UI Info Page</a>
+    </li>
     </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../high-precision-time/">High precision time</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
                   </li>
@@ -147,14 +155,15 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="time-module">Time Module<a class="headerlink" href="#time-module" title="Permanent link">&para;</a></h1>
-<p>The <strong>Time</strong> module maintains synchronized system wall-clock time by querying Network Time Protocol (NTP) servers. Accurate real-time clock synchronization is essential for scheduled automations and multi-room audio synchronization.</p>
+<p>The <strong>Time</strong> module maintains synchronized system wall-clock time by querying Network Time Protocol (NTP) servers. Accurate real-time clock synchronization is essential for scheduled automations. The precision needed for multi-device synchronized audio is provided by the separate <a href="../high-precision-time/">High precision time</a> module.</p>
 <hr />
 <h2 id="mqtt-interface">MQTT Interface<a class="headerlink" href="#mqtt-interface" title="Permanent link">&para;</a></h2>
 <h3 id="publications">Publications<a class="headerlink" href="#publications" title="Permanent link">&para;</a></h3>
+<h4 id="status-message">Status Message<a class="headerlink" href="#status-message" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Topic:</strong> <code>&lt;topic&gt;/status</code></li>
 <li><strong>JSON Fields:</strong><ul>
-<li><code>system.unixTimestamp</code>: Current Unix epoch timestamp in seconds.</li>
+<li><code>system.unixTimestamp</code>: Current Unix epoch timestamp in milliseconds (ms).</li>
 <li><code>system.timeZoneOffset</code>: Timezone offset relative to UTC in seconds (e.g. <code>7200</code> for UTC+2).</li>
 </ul>
 </li>
@@ -162,33 +171,35 @@
 <p><strong>Example Payload:</strong></p>
 <pre><code class="language-json">{
   &quot;system&quot;: {
-    &quot;unixTimestamp&quot;: 1792009053,
+    &quot;unixTimestamp&quot;: 1792009053000,
     &quot;timeZoneOffset&quot;: 7200
   }
 }
 </code></pre>
 <hr />
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
-<p>Configurable parameters in the web portal:</p>
+<p>The Time module is configured in the <strong>NTP Settings</strong> section of the web portal. The ESP-IDF built-in SNTP client always runs and maintains the system time (display, TLS, status messages).</p>
 <ul>
 <li><strong>NTP Servers:</strong> Up to <strong>3 NTP servers</strong> can be configured (by IP address or domain name).<ul>
-<li><em>Recommendation:</em> It is strongly recommended to set a local network NTP server as the primary (first) server to minimize network latency.</li>
+<li><strong>Server 1:</strong> Required (default: <code>pool.ntp.org</code>).</li>
+<li><strong>Server 2 &amp; 3:</strong> Optional fallback servers (default: empty).</li>
 </ul>
 </li>
-<li><strong>Timezone:</strong> Standard <strong>POSIX TZ string</strong> format (for example, Central European Time: <code>CET-1CEST,M3.5.0,M10.5.0/3</code>).</li>
-<li><strong>NTP sync interval (minutes):</strong> Frequency of time synchronization queries to the NTP servers in minutes.<ul>
-<li>Default: <strong>15 minutes</strong>.</li>
-<li>For audio playback nodes, <strong>15 minutes</strong> is recommended to maintain tight sync for timed start events.</li>
+<li><strong>Timezone:</strong> Standard <strong>POSIX TZ string</strong> format (for example, Central European Time: <code>CET-1CEST,M3.5.0/2,M10.5.0/3</code>).</li>
+<li><strong>NTP sync interval (minutes):</strong> Query interval of the built-in SNTP client in minutes (min <code>1</code>, default: <strong>15 minutes</strong>). It does not affect the <a href="../high-precision-time/">High precision time</a> schedule.<ul>
 <li>For pure sensor nodes, buttons, or controllers, <strong>180 minutes</strong> is typically sufficient.</li>
 </ul>
 </li>
 </ul>
+<hr />
+<h2 id="web-ui-info-page">Web UI Info Page<a class="headerlink" href="#web-ui-info-page" title="Permanent link">&para;</a></h2>
+<p>The <strong>NTP Information</strong> section on the <strong>Device Information</strong> page shows the last successful sync of the built-in SNTP and the countdown to the next one.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../sht40/" class="btn btn-neutral float-left" title="SHT40"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../wifi/" class="btn btn-neutral float-right" title="WiFi">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../high-precision-time/" class="btn btn-neutral float-right" title="High precision time">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -214,7 +225,7 @@
       <span><a href="../sht40/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../wifi/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../high-precision-time/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

@@ -59,6 +59,8 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#update-procedure">Update Procedure</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#automatic-rollback">Automatic Rollback</a>
+    </li>
     </ul>
                   </li>
               </ul>
@@ -98,6 +100,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="../../modules/sht40/">SHT40</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../modules/time/">Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/high-precision-time/">High precision time</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../modules/wifi/">WiFi</a>
                   </li>
@@ -154,6 +158,14 @@
 <li>Wait for the upload and flashing process to complete.</li>
 <li>Once flashing completes, the device will automatically reboot running the new firmware.</li>
 </ol>
+<hr />
+<h2 id="automatic-rollback">Automatic Rollback<a class="headerlink" href="#automatic-rollback" title="Permanent link">&para;</a></h2>
+<p>The new firmware becomes permanent only after it has run for <strong>60 seconds</strong> with a working web portal. If the device restarts before that (crash, freeze, power loss), it boots the <strong>previous firmware</strong> again.</p>
+<ul>
+<li>Do not unplug the device in the first minute after an update.</li>
+<li>If the device runs the previous version after an update (check the version under <strong>Device Info</strong>), the new firmware did not start properly: try the update again, and if it happens again, report it with the device model and firmware version.</li>
+<li>Restarts started from the web portal (saving the settings, <strong>Restart Device</strong>, <strong>Factory Reset</strong>, a new firmware update) and by the MQTT <code>restart</code> command keep the running firmware. Other restarts in the first minute (e.g. the <a href="../../modules/button-matrix/">restart key</a> of the Button box) boot the previous firmware.</li>
+</ul>
               
             </div>
           </div><footer>

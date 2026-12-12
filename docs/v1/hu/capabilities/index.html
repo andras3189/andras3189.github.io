@@ -95,6 +95,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../modules/time/">Time</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/high-precision-time/">High precision time</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../modules/wifi/">WiFi</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../modules/gomb/">Gomb</a>
@@ -167,7 +169,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>General</strong></td>
-<td style="text-align: left;">Nyelv</td>
+<td style="text-align: left;">Nyelv / Language</td>
 <td style="text-align: left;">Választó</td>
 <td style="text-align: left;"><code>English</code>, <code>Magyar</code></td>
 <td style="text-align: left;"><code>English</code></td>
@@ -195,21 +197,28 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WiFi</strong></td>
-<td style="text-align: left;">WiFi SSID</td>
+<td style="text-align: left;">Hálózati név (SSID)</td>
 <td style="text-align: left;">Szöveg</td>
 <td style="text-align: left;">1 – 32 karakter (kötelező)</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WiFi</strong></td>
-<td style="text-align: left;">WiFi jelszó</td>
+<td style="text-align: left;">Jelszó</td>
 <td style="text-align: left;">Jelszó</td>
 <td style="text-align: left;">Max 64 karakter</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>WiFi</strong></td>
+<td style="text-align: left;">Wi-Fi Energiatakarékosság (Modem Sleep)</td>
+<td style="text-align: left;">Jelölőnégyzet</td>
+<td style="text-align: left;">Bekapcsolva / Kikapcsolva</td>
+<td style="text-align: left;">Bekapcsolva</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Aktív</td>
+<td style="text-align: left;">MQTT Aktív</td>
 <td style="text-align: left;">Jelölőnégyzet</td>
 <td style="text-align: left;">Bekapcsolva / Kikapcsolva</td>
 <td style="text-align: left;">Kikapcsolva</td>
@@ -230,108 +239,122 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">SSL engedélyezése</td>
+<td style="text-align: left;">SSL Használata</td>
 <td style="text-align: left;">Jelölőnégyzet</td>
 <td style="text-align: left;">Bekapcsolva / Kikapcsolva</td>
 <td style="text-align: left;">Kikapcsolva</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Insecure SSL</td>
+<td style="text-align: left;">Nem biztonságos SSL</td>
 <td style="text-align: left;">Jelölőnégyzet</td>
 <td style="text-align: left;">Bekapcsolva / Kikapcsolva</td>
 <td style="text-align: left;">Kikapcsolva</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Alap topic (Base topic)</td>
+<td style="text-align: left;">Alap Topic</td>
 <td style="text-align: left;">Szöveg</td>
 <td style="text-align: left;">Max 64 karakter (ajánlott: max 25)</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Közös alap topic (Common base topic)</td>
+<td style="text-align: left;">Közös Alap Topic</td>
 <td style="text-align: left;">Szöveg</td>
 <td style="text-align: left;">Max 64 karakter (ajánlott: max 25)</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Kliens ID (Client ID)</td>
+<td style="text-align: left;">Kliens ID</td>
 <td style="text-align: left;">Szöveg</td>
 <td style="text-align: left;">Max 64 karakter</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Felhasználó (Username)</td>
+<td style="text-align: left;">Felhasználónév</td>
 <td style="text-align: left;">Szöveg</td>
 <td style="text-align: left;">Max 64 karakter</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Jelszó (Password)</td>
+<td style="text-align: left;">Jelszó</td>
 <td style="text-align: left;">Jelszó</td>
 <td style="text-align: left;">Max 64 karakter</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Életben tartás (Keep Alive, mp)</td>
+<td style="text-align: left;">Életben tartás (másodperc)</td>
 <td style="text-align: left;">Szám</td>
 <td style="text-align: left;"><code>1</code> – <code>65535</code></td>
 <td style="text-align: left;"><code>30</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Puffer méret (Buffer size, bájt)</td>
+<td style="text-align: left;">Puffer méret (bájt)</td>
 <td style="text-align: left;">Szám</td>
 <td style="text-align: left;"><code>1</code> – <code>65535</code> (ajánlott: <code>512</code> – <code>1024</code>)</td>
 <td style="text-align: left;"><code>512</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">CA Tanúsítvány (CA Certificate)</td>
+<td style="text-align: left;">CA Tanúsítvány (PEM)</td>
 <td style="text-align: left;">Szöveg (PEM)</td>
 <td style="text-align: left;">Max 4095 karakter</td>
 <td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
-<td style="text-align: left;">NTP szerver 1</td>
+<td style="text-align: left;">NTP Szerver 1</td>
 <td style="text-align: left;">Szöveg</td>
 <td style="text-align: left;">1 – 64 karakter (kötelező)</td>
 <td style="text-align: left;"><code>pool.ntp.org</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
-<td style="text-align: left;">NTP szerver 2</td>
+<td style="text-align: left;">NTP Szerver 2</td>
 <td style="text-align: left;">Szöveg</td>
-<td style="text-align: left;">1 – 64 karakter (kötelező)</td>
-<td style="text-align: left;"><code>time.nist.gov</code></td>
+<td style="text-align: left;">Max 64 karakter (opcionális)</td>
+<td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
-<td style="text-align: left;">NTP szerver 3</td>
+<td style="text-align: left;">NTP Szerver 3</td>
 <td style="text-align: left;">Szöveg</td>
-<td style="text-align: left;">1 – 64 karakter (kötelező)</td>
-<td style="text-align: left;"><code>time.cloudflare.com</code></td>
+<td style="text-align: left;">Max 64 karakter (opcionális)</td>
+<td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
-<td style="text-align: left;">Időzóna (POSIX TZ)</td>
+<td style="text-align: left;">Időzóna (POSIX TZ formátum)</td>
 <td style="text-align: left;">Szöveg</td>
 <td style="text-align: left;">1 – 64 karakter (kötelező)</td>
 <td style="text-align: left;"><code>CET-1CEST,M3.5.0/2,M10.5.0/3</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
-<td style="text-align: left;">Szinkronizálási időköz (perc)</td>
+<td style="text-align: left;">NTP Szinkronizálási Időköz (perc)</td>
 <td style="text-align: left;">Szám</td>
 <td style="text-align: left;">Min <code>1</code></td>
 <td style="text-align: left;"><code>15</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>High Precision Time</strong></td>
+<td style="text-align: left;">Nagy pontosságú szinkron bekapcsolva</td>
+<td style="text-align: left;">Jelölőnégyzet</td>
+<td style="text-align: left;">Bekapcsolva / Kikapcsolva (csak Audio player)</td>
+<td style="text-align: left;">Kikapcsolva</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>High Precision Time</strong></td>
+<td style="text-align: left;">NTP Szerver (lokális ajánlott)</td>
+<td style="text-align: left;">Szöveg</td>
+<td style="text-align: left;">Max 64 karakter (bekapcsolt állapotban kötelező)</td>
+<td style="text-align: left;">Üres</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Audio</strong></td>
@@ -346,6 +369,13 @@
 <td style="text-align: left;">Szám</td>
 <td style="text-align: left;">Min <code>0</code></td>
 <td style="text-align: left;"><code>2000</code> (PSRAM-mal) / <code>500</code> (PSRAM nélkül)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Napló</strong></td>
+<td style="text-align: left;">Naplózási szint</td>
+<td style="text-align: left;">Választó</td>
+<td style="text-align: left;"><code>Hiba</code>, <code>Figyelmeztetés</code>, <code>Információ</code>, <code>Debug</code></td>
+<td style="text-align: left;"><code>Információ</code></td>
 </tr>
 </tbody>
 </table>
@@ -460,14 +490,14 @@
 <td style="text-align: left;"><code>&lt;topic&gt;/telemetry</code></td>
 <td style="text-align: left;">Max 99 karakter</td>
 <td style="text-align: left;">Max 511 karakter</td>
-<td style="text-align: left;">Egyesített telemetria JSON (120 mp-enként):<br>• <code>uptime</code> (ms), <code>freeheap_percent</code> (<code>0</code>–<code>100</code>), <code>temp_internal</code> (°C)<br>• <code>name</code> (max 64 karakter), <code>mqtt_errors</code> (<code>0</code>+)<br>• <code>wifi_errors</code> (<code>0</code>+), <code>rssi</code> (dBm)<br>• <code>audio_in_errors</code> (<code>0</code>+), <code>audio_out_errors</code> (<code>0</code>+)<br>• <code>sht40_errors</code> (<code>0</code>+)</td>
+<td style="text-align: left;">Egyesített telemetria JSON (120 mp-enként):<br>• <code>uptime</code> (ms), <code>freeheap_percent</code> (<code>0</code>–<code>100</code>), <code>temp_internal</code> (°C)<br>• <code>name</code> (max 64 karakter), <code>mqtt_errors</code> (<code>0</code>+)<br>• <code>wifi_errors</code> (<code>0</code>+), <code>rssi</code> (dBm)<br>• <code>rtt</code> (ms, High Precision NTP), <code>td</code> (ms, High Precision NTP)<br>• <code>audio_in_errors</code> (<code>0</code>+), <code>audio_out_errors</code> (<code>0</code>+)<br>• <code>sht40_errors</code> (<code>0</code>+)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Audio</strong></td>
 <td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
 <td style="text-align: left;">Max 99 karakter</td>
 <td style="text-align: left;">Max 255 karakter (önálló)<br>Max 511 karakter (teljes státusz)</td>
-<td style="text-align: left;">JSON (<code>audio</code>):<br>• <code>volume</code>: 10 elemű egész tömb (<code>0</code> – <code>100</code>)<br>• <code>playState</code>, <code>downloadState</code>: állapot string<br>• <code>bufferUsed</code>: <code>0</code> – <code>4194304</code> B (PSRAM-mal) / <code>0</code> – <code>16384</code> B (PSRAM nélkül)<br>• <code>paused</code>: <code>true</code> / <code>false</code></td>
+<td style="text-align: left;">JSON (<code>audio</code>):<br>• <code>volume</code>: 10 elemű egész tömb (<code>0</code> – <code>100</code>)<br>• <code>playState</code>, <code>downloadState</code>: állapot string<br>• <code>bufferUsed</code>: <code>0</code> – <code>4194304</code> B (PSRAM-mal) / <code>0</code> – <code>8192</code> B (PSRAM nélkül)<br>• <code>paused</code>: <code>true</code> / <code>false</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>File storage</strong></td>
@@ -495,7 +525,7 @@
 <td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
 <td style="text-align: left;">Max 99 karakter</td>
 <td style="text-align: left;">Max 511 karakter</td>
-<td style="text-align: left;">JSON (<code>system</code>): <code>unixTimestamp</code> (epoch mp), <code>timeZoneOffset</code> (<code>3600</code> vagy <code>7200</code> mp)</td>
+<td style="text-align: left;">JSON (<code>system</code>): <code>unixTimestamp</code> (epoch ms), <code>timeZoneOffset</code> (<code>3600</code> vagy <code>7200</code> mp)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Gomb</strong></td>

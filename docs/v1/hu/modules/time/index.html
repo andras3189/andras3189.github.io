@@ -98,12 +98,20 @@
     <li class="toctree-l2"><a class="reference internal" href="#mqtt-interfesz">MQTT Interfész</a>
         <ul>
     <li class="toctree-l3"><a class="reference internal" href="#publikaciok">Publikációk</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#statusz-uzenet">Státusz üzenet</a>
+    </li>
+        </ul>
     </li>
         </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#beallitasok">Beállítások</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#webes-informacios-oldal">Webes Információs oldal</a>
+    </li>
     </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../high-precision-time/">High precision time</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
                   </li>
@@ -147,14 +155,15 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="time-modul">Time Modul<a class="headerlink" href="#time-modul" title="Permanent link">&para;</a></h1>
-<p>A <strong>Time</strong> modul felelős a pontos rendszeridő fenntartásáért és szinkronizálásáért hálózati NTP (Network Time Protocol) szerverekről. A pontos idő elengedhetetlen az időzített feladatokhoz és a több eszköz közötti szinkronizált audio lejátszáshoz.</p>
+<p>A <strong>Time</strong> modul felelős a pontos rendszeridő fenntartásáért és szinkronizálásáért hálózati NTP (Network Time Protocol) szerverekről. A pontos idő elengedhetetlen az időzített feladatokhoz. A több eszköz közötti szinkronizált audio lejátszáshoz szükséges pontosságot a külön <a href="../high-precision-time/">High precision time</a> modul biztosítja.</p>
 <hr />
 <h2 id="mqtt-interfesz">MQTT Interfész<a class="headerlink" href="#mqtt-interfesz" title="Permanent link">&para;</a></h2>
 <h3 id="publikaciok">Publikációk<a class="headerlink" href="#publikaciok" title="Permanent link">&para;</a></h3>
+<h4 id="statusz-uzenet">Státusz üzenet<a class="headerlink" href="#statusz-uzenet" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Topic:</strong> <code>&lt;topic&gt;/status</code></li>
 <li><strong>JSON Mezők:</strong><ul>
-<li><code>system.unixTimestamp</code>: Pillanatnyi Unix epoch időbélyeg másodpercben.</li>
+<li><code>system.unixTimestamp</code>: Pillanatnyi Unix epoch időbélyeg ezredmásodpercben (ms).</li>
 <li><code>system.timeZoneOffset</code>: Időzóna eltolódása az UTC időhöz képest másodpercben (pl. UTC+2 esetén <code>7200</code>).</li>
 </ul>
 </li>
@@ -162,33 +171,35 @@
 <p><strong>Példa üzenet:</strong></p>
 <pre><code class="language-json">{
   &quot;system&quot;: {
-    &quot;unixTimestamp&quot;: 1792009053,
+    &quot;unixTimestamp&quot;: 1792009053000,
     &quot;timeZoneOffset&quot;: 7200
   }
 }
 </code></pre>
 <hr />
 <h2 id="beallitasok">Beállítások<a class="headerlink" href="#beallitasok" title="Permanent link">&para;</a></h2>
-<p>A Time modul konfigurációja a webes felületen érhető el:</p>
+<p>A Time modul konfigurációja a webes felület <strong>NTP Beállítások</strong> szekciójában érhető el. Az ESP-IDF beépített SNTP kliense mindig fut, és a rendszeridőt tartja karban (kijelző, TLS, státusz üzenetek).</p>
 <ul>
-<li><strong>NTP szerverek:</strong> Legfeljebb <strong>3 NTP szerver</strong> adható meg (pl. IP-cím vagy domain név).<ul>
-<li><em>Javaslat:</em> Erősen ajánlott egy lokális hálózati NTP szervert megadni elsődleges szerverként a minimális hálózati késleltetés érdekében.</li>
+<li><strong>NTP szerverek:</strong> Legfeljebb <strong>3 NTP szerver</strong> adható meg (IP-cím vagy domain név).<ul>
+<li><strong>1. szerver:</strong> kötelező (alapértelmezett: <code>pool.ntp.org</code>).</li>
+<li><strong>2. és 3. szerver:</strong> opcionális tartalék szerverek (alapértelmezett: üres).</li>
 </ul>
 </li>
-<li><strong>Időzóna (Timezone):</strong> Szabványos <strong>POSIX TZ formátumú</strong> időzóna karakterlánc (például Közép-európai idő esetén: <code>CET-1CEST,M3.5.0,M10.5.0/3</code>).</li>
-<li><strong>NTP szinkronizálási időköz (perc):</strong> Az időlekérés gyakorisága az NTP szerverektől percben megadva.<ul>
-<li>Alapértelmezett érték: <strong>15 perc</strong>.</li>
-<li>Audio lejátszást végző eszközöknél a pontos szinkronizált indítás miatt a <strong>15 perc</strong> a javasolt beállítás.</li>
+<li><strong>Időzóna (Timezone):</strong> Szabványos <strong>POSIX TZ formátumú</strong> időzóna karakterlánc (például Közép-európai idő esetén: <code>CET-1CEST,M3.5.0/2,M10.5.0/3</code>).</li>
+<li><strong>NTP szinkronizálási időköz (perc):</strong> A beépített SNTP kliens lekérési gyakorisága percben megadva (min. <code>1</code>, alapértelmezett: <strong>15 perc</strong>). A <a href="../high-precision-time/">High precision time</a> modul ütemezésére nincs hatással.<ul>
 <li>Érzékelőknél, kapcsolóknál vagy egyéb eszközöknél a <strong>180 perc</strong> is megfelelő választás.</li>
 </ul>
 </li>
 </ul>
+<hr />
+<h2 id="webes-informacios-oldal">Webes Információs oldal<a class="headerlink" href="#webes-informacios-oldal" title="Permanent link">&para;</a></h2>
+<p>A webes felület <strong>Eszköz Információk</strong> oldalán az <strong>NTP Információk</strong> szekció a beépített SNTP utolsó sikeres szinkronjának időpontját és a következő szinkronig hátralévő visszaszámlálót mutatja.</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../sht40/" class="btn btn-neutral float-left" title="SHT40"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../wifi/" class="btn btn-neutral float-right" title="WiFi">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../high-precision-time/" class="btn btn-neutral float-right" title="High precision time">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -214,7 +225,7 @@
       <span><a href="../sht40/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../wifi/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../high-precision-time/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

@@ -125,6 +125,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../time/">Time</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../high-precision-time/">High precision time</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../button/">Button</a>
@@ -183,7 +185,7 @@
 </li>
 <li><strong>Playback Sources:</strong><ul>
 <li><strong>Flash Storage:</strong> Playback from internal flash storage (typical capacity is 8MB; requires the <a href="../file-storage/">File storage module</a>).</li>
-<li><strong>Network URL (HTTP/HTTPS Stream):</strong> Direct downloading and playback from a local or remote HTTP/HTTPS URL.</li>
+<li><strong>Network URL (HTTP/HTTPS Stream):</strong> Direct downloading and playback from a local or remote HTTP/HTTPS URL. An HTTPS stream uses about <strong>35 KB more internal RAM</strong> while it plays (about 10–15 KB more while connecting), on top of the MQTT connection if that uses SSL too. Prefer plain HTTP for files on the local network.</li>
 </ul>
 </li>
 <li><strong>Pause &amp; Resume:</strong> Active playback can be paused and resumed without losing buffered data (for HTTP streams, downloading resumes from the last byte offset using HTTP <code>Range</code> requests).</li>

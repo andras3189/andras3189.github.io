@@ -93,6 +93,8 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#access">Access</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#device-log">Device Log</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#module-settings-references">Module Settings References</a>
     </li>
     </ul>
@@ -100,6 +102,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="../sht40/">SHT40</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../time/">Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../high-precision-time/">High precision time</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
                   </li>
@@ -150,6 +154,14 @@
 <pre><code class="language-text">http://&lt;DEVICE_IP&gt;
 </code></pre>
 <hr />
+<h2 id="device-log">Device Log<a class="headerlink" href="#device-log" title="Permanent link">&para;</a></h2>
+<p>The <strong>Log</strong> menu item opens the device log: the latest messages of the firmware, with the uptime of the device for each line. While the page is visible, new lines appear every second.</p>
+<ul>
+<li><strong>Log level:</strong> The most detailed level kept in the log: <code>Error</code>, <code>Warning</code>, <code>Info</code> or <code>Debug</code> (default: <code>Info</code>). It is saved and kept after a restart.</li>
+<li><strong>Stored lines:</strong> The log is kept in memory, the oldest lines are overwritten: about 490 lines on devices with PSRAM (Audio player), about 60 lines without PSRAM (Button box). The log is lost on power loss; a restart is marked in the log with a <code>--- Device restarted ---</code> line, overwritten lines not yet shown with <code>--- N lines missed ---</code>.</li>
+<li><strong>Raw log:</strong> <code>http://&lt;DEVICE_IP&gt;/log/data</code> returns the stored lines as plain text (with authentication, if enabled).</li>
+</ul>
+<hr />
 <h2 id="module-settings-references">Module Settings References<a class="headerlink" href="#module-settings-references" title="Permanent link">&para;</a></h2>
 <p>Detailed descriptions of specific configuration options can be found in each respective module page:</p>
 <ul>
@@ -157,7 +169,8 @@
 <li><a href="../audio/#settings"><strong>Audio Settings</strong></a>: Local file and network streaming prebuffer threshold sizes.</li>
 <li><a href="../mqtt/#settings"><strong>MQTT Settings</strong></a>: Broker connectivity, SSL certificates, base and common topics, buffer sizes.</li>
 <li><a href="../time/#settings"><strong>Time Settings</strong></a>: NTP servers, POSIX timezone string, synchronization intervals.</li>
-<li><a href="../wifi/#settings"><strong>WiFi Settings</strong></a>: Wi-Fi network credentials (SSID, password).</li>
+<li><a href="../high-precision-time/#settings"><strong>High Precision Time Settings</strong></a>: Enable high precision time sync, NTP server.</li>
+<li><a href="../wifi/#settings"><strong>WiFi Settings</strong></a>: Wi-Fi network credentials (SSID, password, Wi-Fi sleep).</li>
 </ul>
               
             </div>

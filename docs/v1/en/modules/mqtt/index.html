@@ -105,6 +105,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../time/">Time</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../high-precision-time/">High precision time</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../button/">Button</a>
@@ -181,7 +183,15 @@
 </ul>
 <ul>
 <li><strong>Port:</strong> MQTT broker port (typically <code>1883</code> for unencrypted, <code>8883</code> for SSL).</li>
-<li><strong>SSL flag:</strong> Enable encrypted TLS communication.</li>
+<li>
+<p><strong>SSL flag:</strong> Enable encrypted TLS communication.</p>
+<div class="admonition note">
+<p class="admonition-title">Memory Usage of TLS</p>
+<p>A TLS connection uses about <strong>35 KB of internal RAM</strong> for as long as it is open, and about <strong>10–15 KB more</strong> while the connection is being set up (handshake). The MQTT connection stays open, so with SSL this memory is used all the time. It is always taken from the internal RAM, PSRAM does not help. Check <code>freeheap_percent</code> in the telemetry after enabling SSL.</p>
+</div>
+</li>
+</ul>
+<ul>
 <li><strong>Insecure SSL flag:</strong> Skip server certificate verification (use with caution).</li>
 <li><strong>Base topic:</strong> Primary device topic prefix used by modules to publish status and subscribe to commands (e.g. <code>esp32_01</code>).</li>
 <li><strong>Common base topic:</strong> Shared topic prefix for group commands. Specific modules (such as Audio and File storage) subscribe to this prefix in addition to their unique base topic (e.g. <code>esp32</code>).</li>

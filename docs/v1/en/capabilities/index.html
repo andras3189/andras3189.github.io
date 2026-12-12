@@ -95,6 +95,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../modules/time/">Time</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/high-precision-time/">High precision time</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../modules/wifi/">WiFi</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../modules/button/">Button</a>
@@ -195,21 +197,28 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WiFi</strong></td>
-<td style="text-align: left;">WiFi SSID</td>
+<td style="text-align: left;">SSID</td>
 <td style="text-align: left;">Text</td>
 <td style="text-align: left;">1 – 32 characters (required)</td>
 <td style="text-align: left;">Empty</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>WiFi</strong></td>
-<td style="text-align: left;">WiFi Password</td>
+<td style="text-align: left;">Password</td>
 <td style="text-align: left;">Password</td>
 <td style="text-align: left;">Max 64 characters</td>
 <td style="text-align: left;">Empty</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>WiFi</strong></td>
+<td style="text-align: left;">Wi-Fi Power Saving (Modem Sleep)</td>
+<td style="text-align: left;">Checkbox</td>
+<td style="text-align: left;">Enabled / Disabled</td>
+<td style="text-align: left;">Enabled</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Active</td>
+<td style="text-align: left;">MQTT Active</td>
 <td style="text-align: left;">Checkbox</td>
 <td style="text-align: left;">Enabled / Disabled</td>
 <td style="text-align: left;">Disabled</td>
@@ -230,7 +239,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">Enable SSL</td>
+<td style="text-align: left;">Use SSL</td>
 <td style="text-align: left;">Checkbox</td>
 <td style="text-align: left;">Enabled / Disabled</td>
 <td style="text-align: left;">Disabled</td>
@@ -293,7 +302,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>MQTT</strong></td>
-<td style="text-align: left;">CA Certificate</td>
+<td style="text-align: left;">CA Certificate (PEM)</td>
 <td style="text-align: left;">Text (PEM)</td>
 <td style="text-align: left;">Max 4095 characters</td>
 <td style="text-align: left;">Empty</td>
@@ -309,43 +318,64 @@
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
 <td style="text-align: left;">NTP Server 2</td>
 <td style="text-align: left;">Text</td>
-<td style="text-align: left;">1 – 64 characters (required)</td>
-<td style="text-align: left;"><code>time.nist.gov</code></td>
+<td style="text-align: left;">Max 64 characters (optional)</td>
+<td style="text-align: left;">Empty</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
 <td style="text-align: left;">NTP Server 3</td>
 <td style="text-align: left;">Text</td>
-<td style="text-align: left;">1 – 64 characters (required)</td>
-<td style="text-align: left;"><code>time.cloudflare.com</code></td>
+<td style="text-align: left;">Max 64 characters (optional)</td>
+<td style="text-align: left;">Empty</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
-<td style="text-align: left;">Timezone (POSIX TZ)</td>
+<td style="text-align: left;">Timezone (POSIX TZ format)</td>
 <td style="text-align: left;">Text</td>
 <td style="text-align: left;">1 – 64 characters (required)</td>
 <td style="text-align: left;"><code>CET-1CEST,M3.5.0/2,M10.5.0/3</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Time (NTP)</strong></td>
-<td style="text-align: left;">Sync Interval (minutes)</td>
+<td style="text-align: left;">NTP Sync Interval (minutes)</td>
 <td style="text-align: left;">Number</td>
 <td style="text-align: left;">Min <code>1</code></td>
 <td style="text-align: left;"><code>15</code></td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>High Precision Time</strong></td>
+<td style="text-align: left;">High Precision Sync Enabled</td>
+<td style="text-align: left;">Checkbox</td>
+<td style="text-align: left;">Enabled / Disabled (Audio player only)</td>
+<td style="text-align: left;">Disabled</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>High Precision Time</strong></td>
+<td style="text-align: left;">NTP Server (local recommended)</td>
+<td style="text-align: left;">Text</td>
+<td style="text-align: left;">Max 64 characters (required when enabled)</td>
+<td style="text-align: left;">Empty</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Audio</strong></td>
-<td style="text-align: left;">File Prebuffer (ms)</td>
+<td style="text-align: left;">File prebuffer (ms)</td>
 <td style="text-align: left;">Number</td>
 <td style="text-align: left;">Min <code>0</code></td>
 <td style="text-align: left;"><code>500</code> (PSRAM) / <code>250</code> (no PSRAM)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Audio</strong></td>
-<td style="text-align: left;">Network Prebuffer (ms)</td>
+<td style="text-align: left;">URL stream prebuffer (ms)</td>
 <td style="text-align: left;">Number</td>
 <td style="text-align: left;">Min <code>0</code></td>
 <td style="text-align: left;"><code>2000</code> (PSRAM) / <code>500</code> (no PSRAM)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Log</strong></td>
+<td style="text-align: left;">Log level</td>
+<td style="text-align: left;">Selection</td>
+<td style="text-align: left;"><code>Error</code>, <code>Warning</code>, <code>Info</code>, <code>Debug</code></td>
+<td style="text-align: left;"><code>Info</code></td>
 </tr>
 </tbody>
 </table>
@@ -460,14 +490,14 @@
 <td style="text-align: left;"><code>&lt;topic&gt;/telemetry</code></td>
 <td style="text-align: left;">Max 99 chars</td>
 <td style="text-align: left;">Max 511 chars</td>
-<td style="text-align: left;">Combined telemetry JSON (every 120s):<br>• <code>uptime</code> (ms), <code>freeheap_percent</code> (<code>0</code>–<code>100</code>), <code>temp_internal</code> (°C)<br>• <code>name</code> (max 64 chars), <code>mqtt_errors</code> (<code>0</code>+)<br>• <code>wifi_errors</code> (<code>0</code>+), <code>rssi</code> (dBm)<br>• <code>audio_in_errors</code> (<code>0</code>+), <code>audio_out_errors</code> (<code>0</code>+)<br>• <code>sht40_errors</code> (<code>0</code>+)</td>
+<td style="text-align: left;">Combined telemetry JSON (every 120s):<br>• <code>uptime</code> (ms), <code>freeheap_percent</code> (<code>0</code>–<code>100</code>), <code>temp_internal</code> (°C)<br>• <code>name</code> (max 64 chars), <code>mqtt_errors</code> (<code>0</code>+)<br>• <code>wifi_errors</code> (<code>0</code>+), <code>rssi</code> (dBm)<br>• <code>rtt</code> (ms, High Precision NTP), <code>td</code> (ms, High Precision NTP)<br>• <code>audio_in_errors</code> (<code>0</code>+), <code>audio_out_errors</code> (<code>0</code>+)<br>• <code>sht40_errors</code> (<code>0</code>+)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Audio</strong></td>
 <td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
 <td style="text-align: left;">Max 99 chars</td>
 <td style="text-align: left;">Max 255 chars (standalone)<br>Max 511 chars (full status)</td>
-<td style="text-align: left;">JSON (<code>audio</code>):<br>• <code>volume</code>: array of 10 integers (<code>0</code> – <code>100</code>)<br>• <code>playState</code>, <code>downloadState</code>: state string<br>• <code>bufferUsed</code>: <code>0</code> – <code>4194304</code> B (PSRAM) / <code>0</code> – <code>16384</code> B (no PSRAM)<br>• <code>paused</code>: <code>true</code> / <code>false</code></td>
+<td style="text-align: left;">JSON (<code>audio</code>):<br>• <code>volume</code>: array of 10 integers (<code>0</code> – <code>100</code>)<br>• <code>playState</code>, <code>downloadState</code>: state string<br>• <code>bufferUsed</code>: <code>0</code> – <code>4194304</code> B (PSRAM) / <code>0</code> – <code>8192</code> B (no PSRAM)<br>• <code>paused</code>: <code>true</code> / <code>false</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>File Storage</strong></td>
@@ -495,7 +525,7 @@
 <td style="text-align: left;"><code>&lt;topic&gt;/status</code></td>
 <td style="text-align: left;">Max 99 chars</td>
 <td style="text-align: left;">Max 511 chars</td>
-<td style="text-align: left;">JSON (<code>system</code>): <code>unixTimestamp</code> (epoch sec), <code>timeZoneOffset</code> (<code>3600</code> or <code>7200</code> sec)</td>
+<td style="text-align: left;">JSON (<code>system</code>): <code>unixTimestamp</code> (epoch ms), <code>timeZoneOffset</code> (<code>3600</code> or <code>7200</code> sec)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Button</strong></td>

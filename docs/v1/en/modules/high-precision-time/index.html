@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>High precision time - ESP32 Devices & Modules</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "High precision time";
+        var mkdocs_page_input_path = "modules/high-precision-time.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/cpp.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/bash.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> ESP32 Devices & Modules
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/quick-start/">Quick start</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/factory-reset/">Factory reset</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/firmware-update/">Firmware update</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Devices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../devices/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../devices/audio-player-v0/">Audio player v0</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../devices/audio-player-v1/">Audio player v1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../devices/audio-player-v1s/">Audio player v1 S</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../devices/button-box-v1/">Button box v1</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../settings/">Settings</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Modules</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../general/">General</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../audio/">Audio</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../file-storage/">File storage</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../mqtt/">MQTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rgb-led/">RGB LED</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sht40/">SHT40</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../time/">Time</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">High precision time</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#mqtt-interface">MQTT Interface</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#publications">Publications</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#telemetry-message">Telemetry Message</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#operation">Operation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#web-ui-info-page">Web UI Info Page</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../button/">Button</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../button-matrix/">Button matrix</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rotary-encoder/">Rotary encoder</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ryg-status-led/">RYG status LED</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../factory-reset/">Factory reset</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../capabilities/">Capabilities & Limits</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">ESP32 Devices & Modules</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Modules</li>
+      <li class="breadcrumb-item active">High precision time</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="high-precision-time-module">High Precision Time Module<a class="headerlink" href="#high-precision-time-module" title="Permanent link">&para;</a></h1>
+<p>The <strong>High Precision Time</strong> module measures precise time from a single, preferably local NTP server for scheduling events across multiple devices (e.g. synchronized audio start). It does not set the system time and is fully independent of the built-in SNTP client of the <a href="../time/">Time</a> module.</p>
+<p>A dedicated task with a custom NTPv4 client measures the offset between the server time and the device's monotonic time since boot. Until the first accepted measurement, or when the module is disabled, audio uses the system time.</p>
+<hr />
+<h2 id="mqtt-interface">MQTT Interface<a class="headerlink" href="#mqtt-interface" title="Permanent link">&para;</a></h2>
+<h3 id="publications">Publications<a class="headerlink" href="#publications" title="Permanent link">&para;</a></h3>
+<h4 id="telemetry-message">Telemetry Message<a class="headerlink" href="#telemetry-message" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Topic:</strong> <code>&lt;topic&gt;/telemetry</code></li>
+<li><strong>JSON Fields (only when enabled):</strong><ul>
+<li><code>rtt</code>: Lowest round-trip time of the last NTP burst in milliseconds, formatted to 2 decimal places (ms). Updated even if the filter rejected the sample, so noisy periods are visible. Omitted before the first reply.</li>
+<li><code>td</code>: Change of the offset at the last accepted sync compared to the previous accepted value, in milliseconds, formatted to 2 decimal places (ms). It is the sum of clock drift between two syncs and measurement noise. Omitted until the second accepted sync.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Example Payload:</strong></p>
+<pre><code class="language-json">{
+  &quot;rtt&quot;: 21.50,
+  &quot;td&quot;: -23.05
+}
+</code></pre>
+<hr />
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<p>In the <strong>High Precision Time Sync</strong> section of the web portal. Disabled by default.</p>
+<ul>
+<li><strong>High Precision Sync Enabled:</strong> the measuring task starts only when enabled.</li>
+<li><strong>NTP Server (local recommended):</strong> Required when enabled. Only <strong>one server</strong> can be configured: every device must follow the same time reference, and a fallback server would be a different one. A shared local network NTP server is strongly recommended, ideally by IP address.</li>
+</ul>
+<hr />
+<h2 id="operation">Operation<a class="headerlink" href="#operation" title="Permanent link">&para;</a></h2>
+<p>Each sync sends a 5-packet burst and uses the lowest-RTT sample. A sample is accepted only if
+* its RTT is at most 3 ms above the lowest RTT of the last 8 bursts, and
+* its offset differs from the previous accepted one by at most <code>3 ms + 30 ppm × elapsed time</code>.</p>
+<p>Otherwise the previous offset stays in use, even if the server is unreachable for a longer time. A real time jump (e.g. the server time stepped) is accepted after 3 consecutive samples agreeing with each other. Schedule: 10 seconds until 4 accepted syncs and after a rejected sample, 60 seconds afterwards. If the server does not reply, the next try is after 10 seconds, after the 6th consecutive failure every 60 seconds; after 2 consecutive failures the 4 fast syncs start again when the server replies. This assumes a local NTP server; public servers (e.g. <code>pool.ntp.org</code>) should not be queried this often.</p>
+<hr />
+<h2 id="web-ui-info-page">Web UI Info Page<a class="headerlink" href="#web-ui-info-page" title="Permanent link">&para;</a></h2>
+<p>The <strong>High Precision Time Sync</strong> section on the <strong>Device Information</strong> page only indicates when it is disabled; when enabled it shows the last accepted sync, the countdown to the next sync, the server IP (with the hostname in parentheses if configured by name), and the last <code>RTT</code> and offset change (<code>td</code>).</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../time/" class="btn btn-neutral float-left" title="Time"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../wifi/" class="btn btn-neutral float-right" title="WiFi">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../time/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../wifi/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

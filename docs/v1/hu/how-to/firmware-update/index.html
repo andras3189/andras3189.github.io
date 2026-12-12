@@ -59,6 +59,8 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#frissites-menete">Frissítés menete</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#automatikus-visszaallas">Automatikus visszaállás</a>
+    </li>
     </ul>
                   </li>
               </ul>
@@ -98,6 +100,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="../../modules/sht40/">SHT40</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../modules/time/">Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/high-precision-time/">High precision time</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../modules/wifi/">WiFi</a>
                   </li>
@@ -154,6 +158,14 @@
 <li>Várd meg, amíg a feltöltés és a frissítés befejeződik.</li>
 <li>A folyamat végén az eszköz automatikusan újraindul az új firmware-rel.</li>
 </ol>
+<hr />
+<h2 id="automatikus-visszaallas">Automatikus visszaállás<a class="headerlink" href="#automatikus-visszaallas" title="Permanent link">&para;</a></h2>
+<p>Az új firmware csak akkor válik véglegessé, ha <strong>60 másodpercig</strong> fut, és közben működik a webes felület. Ha az eszköz ezalatt újraindul (hiba, lefagyás, áramszünet), a <strong>korábbi firmware-rel</strong> indul el újra.</p>
+<ul>
+<li>A frissítés utáni első percben ne áramtalanítsd az eszközt.</li>
+<li>Ha frissítés után a korábbi verzió fut (a verziót az <strong>Eszköz információk</strong> menüpontban ellenőrizheted), az új firmware nem indult el rendesen: próbáld újra a frissítést, és ha ismét előfordul, jelezd az eszköz modelljével és a firmware verziójával.</li>
+<li>A webes felületről indított újraindítások (beállítások mentése, <strong>Eszköz Újraindítása</strong>, <strong>Gyári Visszaállítás</strong>, újabb firmware frissítés) és az MQTT <code>restart</code> parancs megtartják a futó firmware-t. Az első percben más módon indított újraindítás (pl. a Button box <a href="../../modules/gomb-matrix/">újraindító gombja</a>) a korábbi firmware-t indítja el.</li>
+</ul>
               
             </div>
           </div><footer>

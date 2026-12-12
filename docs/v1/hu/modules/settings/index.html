@@ -93,6 +93,8 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#eleres">Elérés</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#eszkoz-naplo">Eszköz napló</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#modulbeallitasok-hivatkozasai">Modulbeállítások Hivatkozásai</a>
     </li>
     </ul>
@@ -100,6 +102,8 @@
                   <li class="toctree-l1"><a class="reference internal" href="../sht40/">SHT40</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../time/">Time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../high-precision-time/">High precision time</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../wifi/">WiFi</a>
                   </li>
@@ -150,6 +154,14 @@
 <pre><code class="language-text">http://&lt;ESZKÖZ_IP&gt;
 </code></pre>
 <hr />
+<h2 id="eszkoz-naplo">Eszköz napló<a class="headerlink" href="#eszkoz-naplo" title="Permanent link">&para;</a></h2>
+<p>A <strong>Napló</strong> menüpont megnyitja az eszköz naplóját: a firmware legutóbbi üzeneteit, soronként az eszköz bekapcsolás óta eltelt idejével. Amíg az oldal látható, az új sorok másodpercenként megjelennek.</p>
+<ul>
+<li><strong>Naplózási szint:</strong> A naplóban megtartott legrészletesebb szint: <code>Hiba</code>, <code>Figyelmeztetés</code>, <code>Információ</code> vagy <code>Debug</code> (alapértelmezett: <code>Információ</code>). A beállítás mentődik, újraindítás után is megmarad.</li>
+<li><strong>Tárolt sorok:</strong> A napló a memóriában van, a legrégebbi sorok felülíródnak: PSRAM-mal rendelkező eszközön (Audio player) kb. 490 sor, PSRAM nélkül (Button box) kb. 60 sor. Áramtalanításkor a napló elvész; az újraindulást a <code>--- Az eszköz újraindult ---</code> sor, a megjelenítés előtt felülírt sorokat a <code>--- N sor kimaradt ---</code> sor jelzi.</li>
+<li><strong>Nyers napló:</strong> A <code>http://&lt;ESZKÖZ_IP&gt;/log/data</code> címen a tárolt sorok sima szövegként érhetők el (bekapcsolt hitelesítés esetén azzal).</li>
+</ul>
+<hr />
 <h2 id="modulbeallitasok-hivatkozasai">Modulbeállítások Hivatkozásai<a class="headerlink" href="#modulbeallitasok-hivatkozasai" title="Permanent link">&para;</a></h2>
 <p>A konfigurációs felületen megjelenő egyes beállítási mezők részletes leírása a megfelelő modulok dokumentációjában található:</p>
 <ul>
@@ -157,7 +169,8 @@
 <li><a href="../audio/#beallitasok"><strong>Audio beállítások</strong></a>: Fájl és hálózati indítási pufferméretek (prebuffer).</li>
 <li><a href="../mqtt/#beallitasok"><strong>MQTT beállítások</strong></a>: Broker elérhetőség, SSL és CA tanúsítványok, topicok, pufferméretek.</li>
 <li><a href="../time/#beallitasok"><strong>Time beállítások</strong></a>: NTP időszerverek, POSIX időzóna, szinkronizálási intervallum.</li>
-<li><a href="../wifi/#beallitasok"><strong>WiFi beállítások</strong></a>: Wi-Fi hálózati adatok (SSID, jelszó).</li>
+<li><a href="../high-precision-time/#beallitasok"><strong>High precision time beállítások</strong></a>: Nagy pontosságú időszinkron be/ki, NTP szerver.</li>
+<li><a href="../wifi/#beallitasok"><strong>WiFi beállítások</strong></a>: Wi-Fi hálózati adatok (SSID, jelszó, Wi-Fi energiatakarékosság).</li>
 </ul>
               
             </div>
